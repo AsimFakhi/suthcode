@@ -1,0 +1,18 @@
+asimfakhi@MacBook-Air suthcode % uv init
+Initialized project `suthcode`
+asimfakhi@MacBook-Air suthcode % uv venv 
+Using CPython 3.12.12 interpreter at: /opt/homebrew/opt/python@3.12/bin/python3.12
+Creating virtual environment at: .venv
+Activate with: source .venv/bin/activate
+
+asimfakhi@MacBook-Air suthcode % source .venv/bin/activate
+
+(suthcode) asimfakhi@MacBook-Air suthcode % uv add 
+
+(suthcode) asimfakhi@MacBook-Air suthcode %  source /Users/asimfakhi/Developer/suthcode/.venv/bin/activate
+
+(suthcode) asimfakhi@MacBook-Air suthcode % python main.py 
+Bismillah!
+
+uv add openai
+
