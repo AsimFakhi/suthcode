@@ -26,7 +26,7 @@ class AgentEvent:
             data={"message":message}
         )
     @classmethod
-    def agnet_end(
+    def agent_end(
         cls,
         response: str|None=None, 
         usage: TokenUsage | None=None
@@ -39,7 +39,7 @@ class AgentEvent:
                 }
         )
     @classmethod
-    def agent_error(cls, error: str, details:dict[str, Any])->AgentEvent:
+    def agent_error(cls, error: str, details:dict[str, Any]|None=None)->AgentEvent:
         return cls(
             type=AgentEventType.AGENT_ERROR,
             data={

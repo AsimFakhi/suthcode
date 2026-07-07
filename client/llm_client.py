@@ -4,7 +4,7 @@ import asyncio
 from dotenv import load_dotenv
 import os
 
-from client.response import TextDelta, TokenUsage, StreamEvent, EventType
+from client.response import TextDelta, TokenUsage, StreamEvent, StreamEventType
 
 load_dotenv()
 
@@ -53,24 +53,26 @@ class LLMClient:
                     await asyncio.sleep(wait_time)
                 else:
                     yield StreamEvent(
-                        type=EventType.ERROR,
+                        type=StreamStreamEventType.ERROR,
                         error=f"Rate Limit exceeded: {e}"
                     )
-                return
+                continue
+                # return
             except APIConnectionError as e:
                 if attempt < self._max_retires:
                     wait_time = 2**attempt
                     await asyncio.sleep(wait_time)
                 else:
                     yield StreamEvent(
-                        type=EventType.ERROR,
+                        type=StreamEventType.ERROR,
                         error=f"Connection error: {e}"
                     )
-                return
+                continue
+                # return
             except APIError as e:
                 
                 yield StreamEvent(
-                    type=EventType.ERROR,
+                    type=StreamEventType.ERROR,
                     error=f"API error: {e}"
                 )
                 return
@@ -102,11 +104,11 @@ class LLMClient:
             
             if delta.content:
                 yield StreamEvent(
-                    type=EventType.TEXT_DELTA,
+                    type=StreamEventType.TEXT_DELTA,
                     text_delta=TextDelta(delta.content)
                 )
         yield StreamEvent(
-            type=EventType.MESSAGE_COMPLETE,
+            type=StreamEventType.MESSAGE_COMPLETE,
             finish_reason=finish_reason,
             usage=usage
         )
@@ -130,7 +132,7 @@ class LLMClient:
             )
         
         return StreamEvent(
-            type= EventType.MESSAGE_COMPLETE,
+            type= StreamEventType.MESSAGE_COMPLETE,
             text_delta=text_delta,
             finish_reason=choice.finish_reason,
             usage=usage, 

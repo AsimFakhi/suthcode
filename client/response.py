@@ -11,9 +11,9 @@ class TextDelta:
 
 
 @dataclass
-class EventType(str, Enum):
+class StreamEventType(str, Enum):
     TEXT_DELTA = "text_delta"
-    MESSAGE_COMPLETE = "messsage_complete"
+    MESSAGE_COMPLETE = "message_complete"
     ERROR = "error"
 
 @dataclass
