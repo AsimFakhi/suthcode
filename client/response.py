@@ -34,7 +34,7 @@ class TokenUsage:
 
 @dataclass
 class StreamEvent:
-    type: EventType
+    type: StreamEventType
     text_delta: TextDelta | None=None
     error: str | None=None
     finish_reason: str | None=None
